@@ -1,0 +1,106 @@
+/* Candy Cloud — tokens (design system "Candy Cloud" v2 の tokens.json から転記。値を変えない) */
+:root {
+  --surface: #fff6fb; --surface-raised: #ffffff;
+  --ground-lilac: #dcafd5; --ground-lilac-stripe: #e6c0df; --line: #e7c4df;
+  --ink: #4a2f5a; --ink-muted: #755a84;
+  --pink: #f75dc5; --pink-deep: #b0287f; --on-pink-deep: #ffffff;
+  --candy: #eca1d8; --candy-soft: #ffd6ef; --orchid: #d893cf; --lavender: #c1aae2;
+  --aqua: #8fe8ea; --honey: #fbc667; --on-pastel: #4a2f5a; --sticker-edge: #ffffff;
+  --link: var(--pink-deep);
+  --font-rounded: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 8px; --radius-md: 16px; --radius-lg: 28px; --radius-pill: 999px;
+  --shadow-sticker: 0 4px 0 #e3abd8; --shadow-soft: 0 8px 24px rgba(176,40,127,0.12);
+  --stroke-outline: 2px; --stroke-edge: 8px; --stroke-panel: 3px;
+}
+
+/* Candy Cloud — component classes. Load after tokens.css. Font: M PLUS Rounded 1c from Google Fonts. */
+.cc-root { font-family: var(--font-rounded); color: var(--ink); }
+
+/* backgrounds */
+.cc-stripes { background-color: var(--ground-lilac);
+  background-image: repeating-linear-gradient(-60deg, var(--ground-lilac) 0 var(--space-4), var(--ground-lilac-stripe) var(--space-4) calc(var(--space-4) + var(--space-2))); }
+.cc-gingham { background-color: var(--candy-soft);
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--candy) 55%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--candy) 55%, transparent) 50%, transparent 50%);
+  background-size: calc(var(--space-6) * 2) calc(var(--space-6) * 2); }
+
+/* StickerTitle — logo-like: pink fill, thick white edge, pink-deep outer outline. Reads on white AND on stripes. */
+.cc-sticker-text { font-family: var(--font-rounded); font-weight: 800; color: var(--pink); margin: 0; line-height: 1.2; letter-spacing: .04em;
+  -webkit-text-stroke: var(--stroke-edge) var(--sticker-edge); paint-order: stroke fill;
+  filter: drop-shadow(var(--stroke-outline) 0 0 var(--pink-deep)) drop-shadow(calc(var(--stroke-outline) * -1) 0 0 var(--pink-deep))
+          drop-shadow(0 var(--stroke-outline) 0 var(--pink-deep)) drop-shadow(0 calc(var(--stroke-outline) * -1) 0 var(--pink-deep))
+          drop-shadow(0 3px 0 var(--pink-deep)); }
+.cc-sticker-text--md { font-size: 32px; -webkit-text-stroke-width: 6px; }
+.cc-sticker-text--lg { font-size: 64px; }
+
+/* Plate — the white board text sits on. Any text over a pattern goes on a Plate. */
+.cc-plate { background: var(--surface-raised); border: var(--stroke-panel) solid var(--candy); border-radius: var(--radius-lg);
+  padding: var(--space-4); box-shadow: var(--shadow-sticker); color: var(--ink); }
+.cc-plate--pink { border-color: var(--pink); }
+
+/* ChatBubble */
+.cc-bubble { background: var(--surface-raised); border: var(--stroke-panel) solid var(--candy);
+  border-radius: var(--radius-lg); padding: var(--space-3) var(--space-4); font-size: 15px; line-height: 1.7;
+  font-weight: 500; color: var(--ink); max-width: 360px; box-shadow: var(--shadow-sticker); }
+.cc-bubble--self { background: var(--candy-soft); border-color: var(--pink); margin-left: auto; }
+.cc-bubble__meta { display: block; font-size: 12px; color: var(--ink-muted); margin-bottom: var(--space-1); }
+
+/* ProgressPanel */
+.cc-panel { background: var(--surface-raised); border: var(--stroke-panel) solid var(--orchid);
+  border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); max-width: 420px; }
+.cc-panel__head { background: var(--orchid); color: var(--on-pastel); text-align: center;
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; padding: var(--space-2) var(--space-4); }
+.cc-panel__body { padding: var(--space-6); }
+.cc-progress { height: var(--space-6); border-radius: var(--radius-pill); border: var(--stroke-panel) solid var(--orchid);
+  background: var(--surface-raised); overflow: hidden; }
+.cc-progress__fill { height: 100%; border-radius: var(--radius-pill); background: var(--candy); }
+
+/* Tag */
+.cc-tag { display: inline-flex; align-items: center; gap: var(--space-1); background: var(--lavender); color: var(--on-pastel);
+  border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-size: 13px; font-weight: 800;
+  letter-spacing: .06em; box-shadow: 0 0 0 3px var(--sticker-edge); }
+.cc-tag--aqua { background: var(--aqua); }
+
+/* Button */
+.cc-button { font-family: var(--font-rounded); font-size: 13px; font-weight: 800; letter-spacing: .06em; border: 0;
+  border-radius: var(--radius-pill); padding: var(--space-3) var(--space-6); background: var(--pink-deep); color: var(--on-pink-deep);
+  box-shadow: var(--shadow-sticker); cursor: pointer; }
+.cc-button:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+/* ClipCard — a clip with its caption BELOW the video (never over it: clips carry their own subtitles) */
+.cc-clip { background: var(--surface-raised); border: var(--stroke-panel) solid var(--candy); border-radius: var(--radius-md);
+  overflow: hidden; box-shadow: var(--shadow-sticker); max-width: 640px; }
+.cc-clip__media { position: relative; aspect-ratio: 16 / 9; background: var(--candy-soft); display: flex; align-items: center; justify-content: center; }
+.cc-clip__media video, .cc-clip__media iframe, .cc-clip__media img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.cc-clip__play { width: var(--space-12); height: var(--space-12); border-radius: var(--radius-pill); background: var(--pink-deep);
+  display: flex; align-items: center; justify-content: center; border: 0; padding: 0; cursor: pointer; box-shadow: var(--shadow-sticker); }
+.cc-clip__play::before { content: ""; margin-left: var(--space-1); border-style: solid; border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent var(--on-pink-deep); }
+.cc-clip__play:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+.cc-clip__body { padding: var(--space-3) var(--space-4) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.cc-clip__title { margin: 0; font-size: 15px; line-height: 1.7; font-weight: 700; color: var(--ink); }
+.cc-clip__source { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+.cc-clip__source a { color: var(--link); }
+.cc-clip .cc-tag { align-self: flex-start; padding: var(--space-1) var(--space-3); }
+
+/* EntryCard — a large tappable row that jumps to a section (min 72px tall) */
+.cc-entry { display: flex; align-items: center; gap: var(--space-3); min-height: 72px; box-sizing: border-box; padding: var(--space-3);
+  border-radius: var(--radius-md); background: var(--surface-raised); border: var(--stroke-panel) solid var(--candy);
+  color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sticker); font-family: var(--font-rounded); }
+.cc-entry__thumb { flex: 0 0 88px; height: 50px; border-radius: var(--radius-sm); background: var(--candy-soft); overflow: hidden; }
+.cc-entry__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-entry__text { flex: 1; display: flex; flex-direction: column; }
+.cc-entry__title { font-size: 15px; line-height: 1.5; font-weight: 800; }
+.cc-entry__sub { font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+.cc-entry__go { font-size: 13px; font-weight: 800; color: var(--link); }
+.cc-entry:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+/* LinkCard — an outbound link to an official channel (min 56px tall, full width) */
+.cc-link { display: flex; align-items: center; gap: var(--space-3); min-height: 56px; box-sizing: border-box;
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-raised);
+  border: var(--stroke-panel) solid var(--pink-deep); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sticker); font-family: var(--font-rounded); }
+.cc-link__text { flex: 1; display: flex; flex-direction: column; }
+.cc-link__name { font-size: 15px; line-height: 1.5; font-weight: 800; }
+.cc-link__handle { font-size: 12px; line-height: 1.5; color: var(--ink-muted); }
+.cc-link__go { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--link); }
+.cc-link:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }

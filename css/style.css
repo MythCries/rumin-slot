@@ -1,0 +1,131 @@
+/* るみんスロット — 画面のレイアウト。色・角丸・影は Candy Cloud のトークンだけを使う。
+   配置：上から 名前 / ひとこと / リール台（ストライプの帯＋白い板） / start / むずかしさ。親指の届く下側に操作を集める */
+:root { color-scheme: light; --cell: clamp(54px, 17.5vw, 78px); }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--surface); color: var(--ink); font-family: var(--font-rounded); font-weight: 500;
+  -webkit-text-size-adjust: 100%; }
+.app { min-height: 100%; display: flex; flex-direction: column; overflow-x: hidden; }
+.wrap { box-sizing: border-box; width: 100%; max-width: 520px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, a { font-family: var(--font-rounded); -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }
+
+/* 上の行 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3) 0; }
+.top__name { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--ink-muted); }
+.chipbtn { border: var(--stroke-panel) solid var(--line); background: var(--surface-raised); color: var(--ink);
+  border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); font-size: 13px; font-weight: 800; cursor: pointer; min-height: 40px; }
+.chipbtn[aria-pressed="false"] { color: var(--ink-muted); }
+
+/* ひとこと（高さを固定して stop ボタンが動かないようにする） */
+.status { text-align: center; height: 96px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); }
+.status__title { font-size: clamp(30px, 9.5vw, 44px); -webkit-text-stroke-width: 6px; white-space: nowrap; }
+.status__sub { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--ink); min-height: 21px; }
+.status.is-pop .status__title { animation: pop .32s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pop { from { transform: scale(.6); } to { transform: scale(1); } }
+
+/* 持ちアゴと残り回数 */
+.hud { display: flex; align-items: center; gap: var(--space-3); padding-block: 0 var(--space-3); min-height: 34px; }
+.hud .cc-tag, .hud__best { white-space: nowrap; }
+.hud .cc-tag { font-size: 14px; }
+.hud .cc-tag b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.hud__best { margin-left: auto; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+/* リール台：3列×3行 */
+.band { padding-block: var(--space-4); }
+.machine { position: relative; padding: var(--space-3); touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  display: flex; flex-direction: column; gap: var(--space-3); }
+.board { position: relative; isolation: isolate; }
+.reels, .stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.reel { position: relative; height: calc(var(--cell) * 3); overflow: hidden; box-sizing: content-box;
+  border: var(--stroke-panel) solid var(--candy); border-radius: var(--radius-md); cursor: pointer; }
+/* 行の区切り（どの線が有効かは .lines の線で見せる） */
+.reel__rows { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--surface); z-index: 0; }
+.reel__rows i { flex: 1; box-sizing: border-box; }
+.reel__rows i:nth-child(2) { border-block: var(--stroke-panel) solid var(--line); }
+.reel__strip { position: absolute; inset: 0; will-change: transform; z-index: 2; }
+.reel__cell { position: absolute; left: 0; right: 0; top: calc(50% - var(--cell) / 2); height: var(--cell);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--cell) * .68); font-weight: 800; line-height: 1; color: var(--ink); }
+.reel.is-stopped { border-color: var(--pink); }
+.reel__cell.is-win { color: var(--pink-deep); animation: pop .32s cubic-bezier(.3, 1.6, .5, 1); }
+.reel.is-reach { border-color: var(--honey); animation: reach .45s ease-in-out infinite alternate; }
+@keyframes reach { from { box-shadow: 0 0 0 0 var(--honey); } to { box-shadow: 0 0 0 6px var(--honey); } }
+.machine.is-jackpot .reel { border-color: var(--pink); animation: glow .4s ease-in-out 6 alternate; }
+@keyframes glow { from { box-shadow: 0 0 0 0 var(--honey), 0 0 0 0 var(--pink); } to { box-shadow: 0 0 0 5px var(--honey), 0 0 26px 8px var(--pink); } }
+/* 線：ふだんは盤面に引かない（有効な線は賭けボタンの図で見せる）。そろった線だけ はちみつ色の太線を文字の下にしく */
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.lines line { stroke: none; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.lines line.is-win { stroke: var(--honey); stroke-width: 14; }
+/* 賭けボタンの中の小さな図（どの線が有効か） */
+.betmap { width: 26px; height: 26px; margin-right: 8px; flex: none; }
+.betmap rect { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1.5; }
+.betmap line { stroke: var(--pink-deep); stroke-width: 2.4; stroke-linecap: round; }
+
+/* stop / start */
+.stop { width: 100%; min-height: 64px; padding: 0; font-size: 20px; touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
+.stop.is-pressed, .stop:active:not(:disabled), .start:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 #e3abd8; }
+.stop:disabled, .start:disabled { background: var(--line); color: var(--ink-muted); box-shadow: none; cursor: default; }
+.controls { display: flex; flex-direction: column; gap: var(--space-4); padding-block: var(--space-4) var(--space-6); }
+.start { width: 100%; min-height: 64px; font-size: 22px; touch-action: manipulation; transition: transform .06s, box-shadow .06s; }
+
+/* むずかしさ */
+.levels { border: 0; margin: 0; padding: 0; min-width: 0; }
+.levels legend { padding: 0; margin-bottom: var(--space-2); font-size: 12px; color: var(--ink-muted); }
+.levels__row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.levels__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.level { position: relative; }
+.level input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.level span { display: flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box;
+  border: var(--stroke-panel) solid var(--line); border-radius: var(--radius-pill); background: var(--surface-raised);
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--ink); }
+.level input:checked + span { background: var(--lavender); border-color: var(--lavender); color: var(--on-pastel); box-shadow: 0 0 0 3px var(--sticker-edge), var(--shadow-sticker); }
+.level input:focus-visible + span { outline: 3px solid var(--aqua); outline-offset: 3px; }
+.levels:disabled .level span, .level input:disabled + span { color: var(--ink-muted); }
+.level input:disabled:not(:checked) + span { background: var(--surface); border-style: dashed; }
+.level small { font-size: 11px; font-weight: 700; margin-left: 6px; letter-spacing: 0; }
+
+/* 賭けの下の説明（選んだ賭けの配当と アゴ不足のお知らせ） */
+.betinfo { margin: var(--space-2) 0 0; min-height: 20px; font-size: 13px; font-weight: 700; color: var(--ink); text-align: center; }
+.betinfo small { display: block; font-size: 12px; font-weight: 700; color: var(--pink-deep); }
+
+/* シェア */
+.share { display: flex; flex-direction: column; gap: var(--space-3); }
+.share__title { margin: 0; font-size: 15px; font-weight: 800; text-align: center; }
+.share__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-md);
+  border: var(--stroke-panel) solid var(--line); box-sizing: border-box; background: var(--surface); }
+.share__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.share__btn { display: flex; align-items: center; justify-content: center; min-height: 52px; box-sizing: border-box;
+  text-decoration: none; text-align: center; padding: var(--space-2) var(--space-3); font-size: 14px; }
+.btn-sub { border: var(--stroke-panel) solid var(--pink-deep); border-radius: var(--radius-pill); background: var(--surface-raised);
+  color: var(--pink-deep); font-weight: 800; letter-spacing: .06em; box-shadow: var(--shadow-sticker); cursor: pointer; }
+.share__note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-muted); text-align: center; }
+
+.howto { font-size: 14px; line-height: 1.7; }
+.howto summary { cursor: pointer; font-weight: 800; color: var(--pink-deep); padding-block: var(--space-2); }
+.howto ul { margin: var(--space-2) 0 0; padding-left: 1.3em; }
+.notice { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ink-muted); text-align: center; }
+
+/* 雲で終える */
+.foot { margin-top: auto; }
+.cloud { height: var(--space-12);
+  background:
+    radial-gradient(circle at 50% 100%, var(--ground-lilac) 0 47px, transparent 48px) 0 0 / 144px 48px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--ground-lilac) 0 31px, transparent 32px) 72px 16px / 144px 32px repeat-x; }
+
+/* 「るみん」の星と月 */
+.fx { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 2; }
+.fx svg { position: absolute; left: 50%; top: 40%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2);
+  animation: burst var(--t) cubic-bezier(.15, .7, .3, 1) forwards; animation-delay: var(--dl); opacity: 0; }
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(.2) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status.is-pop .status__title, .reel.is-reach, .machine.is-jackpot .reel, .reel__cell.is-win { animation: none; }
+  .reel.is-reach { box-shadow: 0 0 0 6px var(--honey); }
+  .machine.is-jackpot .reel { box-shadow: 0 0 0 5px var(--honey); }
+  .fx { display: none; }
+}

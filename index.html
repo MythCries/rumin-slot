@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>るみんスロット</title>
+<meta name="description" content="ひらがな3文字のリールを目押しで止めて「るみん」をそろえよう。月羽るみんさんの非公式ファンゲーム">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="るみんスロット">
+<meta property="og:title" content="るみんスロット">
+<meta property="og:description" content="ひらがな3文字のリールを目押しで止めて「るみん」をそろえよう。非公式ファンゲーム">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://mythcries.github.io/rumin-slot/">
+<meta property="og:image" content="https://mythcries.github.io/rumin-slot/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://mythcries.github.io/rumin-slot/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="css/candy-cloud.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="cc-root app" lang="ja">
+  <header class="top wrap">
+    <p class="top__name">るみんスロット</p>
+    <button class="chipbtn" id="sound" type="button" aria-pressed="true">おと：あり</button>
+  </header>
+
+  <main>
+    <div class="wrap status" aria-live="polite">
+      <p class="cc-sticker-text status__title" id="status-title">るみんスロット</p>
+      <p class="status__sub" id="status-sub"></p>
+    </div>
+
+    <div class="wrap hud">
+      <span class="cc-tag"><b id="ago">150</b>アゴ</span>
+      <span class="cc-tag cc-tag--aqua">のこり <b id="left">10</b>回</span>
+      <span class="hud__best" id="best"></span>
+    </div>
+
+    <section class="band cc-stripes">
+      <div class="wrap">
+        <div class="cc-plate cc-plate--pink machine" id="machine" data-bet="20">
+          <div class="board">
+            <div class="reels">
+              <div class="reel" data-i="0"><div class="reel__rows"><i></i><i></i><i></i></div><div class="reel__strip"></div></div>
+              <div class="reel" data-i="1"><div class="reel__rows"><i></i><i></i><i></i></div><div class="reel__strip"></div></div>
+              <div class="reel" data-i="2"><div class="reel__rows"><i></i><i></i><i></i></div><div class="reel__strip"></div></div>
+            </div>
+            <svg class="lines" id="lines" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+              <line data-line="top" x1="-5" y1="50" x2="305" y2="50"/>
+              <line data-line="mid" x1="-5" y1="150" x2="305" y2="150"/>
+              <line data-line="bottom" x1="-5" y1="250" x2="305" y2="250"/>
+              <line data-line="down" x1="0" y1="0" x2="300" y2="300"/>
+              <line data-line="up" x1="0" y1="300" x2="300" y2="0"/>
+            </svg>
+          </div>
+          <div class="stops">
+            <button class="cc-button stop" id="stop-0" type="button" disabled aria-label="左のリールを止める">stop</button>
+            <button class="cc-button stop" id="stop-1" type="button" disabled aria-label="中央のリールを止める">stop</button>
+            <button class="cc-button stop" id="stop-2" type="button" disabled aria-label="右のリールを止める">stop</button>
+          </div>
+          <div class="fx" id="fx" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap controls">
+      <button class="cc-button start" id="start" type="button">start</button>
+
+      <fieldset class="levels" id="bets">
+        <legend>かけるアゴ（図の線の上に ことばを作ろう）</legend>
+        <div class="levels__row" id="bets-row"></div>
+        <p class="betinfo" id="bet-info"></p>
+      </fieldset>
+
+      <fieldset class="levels" id="levels">
+        <legend>むずかしさ（回る速さ　ゲームの途中は変えられないよ）</legend>
+        <div class="levels__row levels__row--2" id="levels-row"></div>
+      </fieldset>
+
+      <section class="share cc-plate" id="share" hidden aria-labelledby="share-h">
+        <h2 class="share__title" id="share-h">できたことばを シェアしよう</h2>
+        <img class="share__img" id="share-img" alt="" width="1200" height="675">
+        <div class="share__row">
+          <a class="cc-button share__btn" id="share-x" target="_blank" rel="noopener">Xに投稿する ↗</a>
+          <a class="btn-sub share__btn" id="share-save" download="rumin-slot.png">画像を保存</a>
+        </div>
+        <p class="share__note" id="share-note">画像を保存してから 投稿画面で画像をえらんでね<br>保存できないときは 上の画像を長押し</p>
+      </section>
+
+      <details class="howto">
+        <summary>あそびかた</summary>
+        <ul>
+          <li>150アゴもって 10回まわすよ　さいごのアゴが スコア</li>
+          <li>かけるアゴで そろう線がかわるよ　10は まんなか1本　20は 横3本　30は ななめも入れて5本</li>
+          <li>線の上に「るみん」がそろうと 10アゴなら200　20アゴなら250　30アゴなら300アゴ</li>
+          <li>ほかのことばは どのかけ方でも 50アゴ</li>
+          <li>10アゴは かならず10回まわせる　30アゴは 線が多くて高配当　そのかわり早く終わることも</li>
+          <li>hard は 回るのが速いよ　スコアは むずかしさごとに べつべつ</li>
+          <li>止まる文字は stop をおしたタイミングだけで決まるよ（抽選なし）</li>
+          <li>キーボードは スペースキー　PCでは リールをクリックしても止められるよ</li>
+          <li>アゴは このゲームの中だけのポイントだよ</li>
+        </ul>
+      </details>
+
+      <p class="notice">月羽るみんさんの 非公式ファンゲームです<br>本人の画像・イラスト・音声は 使っていません<br>アゴは このゲームの中だけのポイントです（お金や景品には なりません）</p>
+    </div>
+  </main>
+
+  <footer class="foot" aria-hidden="true"><div class="cloud"></div></footer>
+</div>
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
